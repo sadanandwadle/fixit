@@ -52,9 +52,11 @@ export const AuthProvider = ({ children }) => {
       if (token) {
         try {
           const res = await authAPI.getMe();
-          if (res.data?.success) {
-            setUser(res.data.user);
-            localStorage.setItem('fixit_user', JSON.stringify(res.data.user));
+          const fetchedUser = res.data?.user || res.data?.data;
+
+          if (res.data?.success && fetchedUser) {
+            setUser(fetchedUser);
+            localStorage.setItem('fixit_user', JSON.stringify(fetchedUser));
           }
         } catch (error) {
           console.warn('Session expired or could not verify user profile');
